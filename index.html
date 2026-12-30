@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last one</title>
+<meta name="claude:search" content="A password-protected personal letter read page by page with Back and Next buttons. Black and white design with serif type.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#000;--fg:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:"Cormorant Garamond",Georgia,serif}
+main{min-height:100%;max-width:36rem;margin:auto;padding:2rem 1.5rem;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+h1{font-style:italic;font-weight:500;font-size:2.6rem;margin:0 0 1.5rem}
+.lock{margin:auto;text-align:center}
+input,button{font:inherit;font-size:1.25rem;background:var(--bg);color:var(--fg);border:1px solid var(--fg);padding:.6rem 1.4rem}
+input{display:block;width:100%;text-align:center;margin-bottom:.8rem}
+button{cursor:pointer}
+button:hover:not(:disabled){background:var(--fg);color:var(--bg)}
+button:disabled{opacity:.25;cursor:default}
+#book{flex:1;display:flex;flex-direction:column}
+#text{margin:auto 0;padding:2rem 0;font-size:1.55rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+</style>
+</head>
+<body>
+<main>
+<section id="lock" class="lock">
+<h1>Last one</h1>
+<input id="pw" type="password" inputmode="numeric" placeholder="Password" aria-label="Password">
+<button id="open">Kholein</button>
+<p id="err" role="alert"></p>
+</section>
+<section id="gate" class="lock" hidden>
+<h1>only if you love me</h1>
+<input id="pw2" type="password" placeholder="Password" aria-label="Dusra password">
+<button id="back2">Back</button> <button id="open2">Next</button>
+<p id="err2" role="alert"></p>
+</section>
+<section id="book" hidden>
+<div id="text" aria-live="polite"></div>
+<nav><button id="back">Back</button><span id="num"></span><button id="next">Next</button></nav>
+</section>
+</main>
+<script>
+const pages=[
+`So I guess itna kafi ta i tried my best ap man jao but koi bt ni
+
+Mere bus hogy ha aabir me ab khud ko hurt ni kr skty mazeed , insan ho me b feelings ha mere b ...
+ I Was Wrong. But kya hum bth kar is baare me baat nahi kar sakte ty?tapar mar dyty gussa krty ye zada bhtr ni ta Instead of turning your back on everything we built?`,
+`Me ho ghlt koi b perfect ni hota. Lkn kya meny kbi kuch sai ni kya? Kya hmry rls me kuch bi asa nhi ta jisky wja sy hum khtm na krty .. khair khtm apny kya me tu har kosish kr bthy ho tek krny k liye...`,
+`Aabir day one sy bhot pyar krty apsy bhot humesha kosish ki apna best do.. bhot souchty me k ghltiya b ty pr pyar care b tu ty kya wo kam ty ? Itny kam ty k uski saza me mujhe pori zindagi apky bgair rehna pry ga?mere ghltiyo k saza ye dogy mujhe k me pori zindagi apky bgair rho.?`,
+`Me ghlt ty nah mujhe btaty smjtaty . I was willing to learn. I was willing to change.
+ Khair.. I know its too late now ...
+But Aabir ek chez apko zaror realise hogy aj ni tu kal 1 mahny bd saal bd 2 saal bd but hogy zaror apko realise hoga k mere feelings ,mere intention pure ty. Miss kro gy us din.`,
+`I don't know kya bolo jo b bolo gy apny konsa parhna but hope so ye parhlo ....
+I want to say you thanks , thanks for the love , memories. I don't regret loving you.
+I gave you the best of me even when I was falling apart I tried harder then u will ever know ..`,
+`BUT love isnnt always enough to make someone stay ....
+so im letting you go , not bcz i stopped loving you its just waiting for you hurts more than losing u ..`,
+`bhot kuch ha bolny ko pr im done with the ignoring game its so insulting for me ..
+i still remember the little moments every thing we shared every smile sb sb or bus usy liye har din manaya apko but .... faida ni hua kbi ni soucha ta ye sb moment mere liye bus memories bn jai gy jo me miss kro gy humehsa.`,
+`And aabir what if jis chez ki saza mil ry mujhe wo bus ek ghlt fehmi hopi ?
+khair ..
+i never let anyone touch myself pr jb pehly bar apka hath pkra ta club me i lost myself , pehly bar jb galy lgya ta bhol gy ty apny sb boundries or apko apna sb smj lia ta .....`,
+`or pta ye sb bhot acha lgta ta mujhe or ab sb sy bura
+
+"jb pta ha me use kr rha ho tu ku ary ha bar bar"`,
+`apky lafz ha pr pagal ty me ye smj bthy k shyd pyar sy bola rhy pr i guess that was just lust sorry but ..... har baar khty ty naina ab ni ab ni pr prh ap bus ek bar kehty ty or me ty okiee i know me b involve ty Zada mere ghlti but mujhe tu pyr t nah or yehi smjty ty k sb tek hojai ga .... meny jo kia bus pyr k liye kia ta aabir bhot shrm aty bhot bura lgta apna ap mujhe nfrt hogy ha ab tu khud sy ksm sy itna bura kr gy ho mere sth for this i will never forgive u`,
+`jo hua bhol jao gy me pr aabir me is sb k liye maf ni kro gy , souchna ek bar what u did to me , byshk mere khud ayty marzi ty mere pr mujhe ni ta pta k is sb k bd b kuch ni  tek hoga .`,
+`isy Zada likho gy tu prho gy ni shyd ye b na prha ho....`,
+`ek  bat bolo har bar khty ho nah regret horha bura lg rha  musalmano wla feel hota jo kia uski maafi tu mil jai gy aabir prh kya ye kbi soucha ha k jis lrki k sth kia ha uska kya ? or pta mujhe ni chye attention me tu ab shyd chty b ni k ap wps ao in chezo k base py bus asy hi keh ry allah sy mafi mang ly gy allah kr b dygy maaf but aabir mera kya kasor ta apko tu pta ta nah k me ny pehly ye sb ni kia or me ye  sb pyr me kr ry jb apko pta ta apny ni krna kuch tek tu ku itna close ay ku aabir`,
+`heloooo
+maybe agr yha tk ay ho tu tora pyr hoga dil me , Aabir apko ni lgta apny kuch Zada hi krlia ha mere sth itna dant itna gussa itny insult me kisi ki brdsht ni krty , apky liye sb kia just isly k me or ap alg nah ho`,
+`Aabir itna tu shyd ap b jnty ho k hum bhot khush rhty ha ek sth please wapas ajao nah krlyty ha sb teek hojai ga sb teek , ek bar ajao please,`,
+`Aabir itnna agy ja chuky ha hum mt choro yo pls is bar kuch tek na hua tu mere trf sy b khtm hojai ga sb.. mere bs hogy ha me kitna kro mazed akely ni smbhl skhty me`,
+`Aabir , jaan ek bar chance dydyty ha humry pyar ko please🥹...
+Ni zarort itny phatar dil bny gy kisi ko koi farq ni prta mere Jann
+ Ek bar bus ankhein bnd kro or humri bary me soucho kitna hasty ty khush hoty ty masti krty ty sakon ta ek kho gya ha wo sakon hum dono ka please aabir is bar mt bno..`,
+`Ankhein bnd kro or humry memories soucho wo moments soucho wo sb jo humra best time ta ....
+Itna bhot ha aabir jan ab bus kr dyty ha
+Koi explanation ni dygy bus tek krlyty sb jan please mere jaan`,
+`Humry rels ko mt khtm hony do na asy mere jan pyrii sii😘😘😘😘😘😘
+ Aabir Jan me krlo gy move on ab hojai ga mere sy bhot hurt hogy ho shyd ab krjao itny himt agy ha mere me
+Par aabir me ni khona chty ye sb ye yadein moments ye sb`,
+`Jo pyar ap mere sy krty or jo me apsy krty
+ Koi b kbi b ni kr skta humy mere jan
+Aabir me itna pyr krty apsy k abi tk idr udr muu ni lgya kisi ko summer me akeli mrty rhy jbk ap new dost dhonty rh I swear bura lga ta us din sun k ye bt prh b dil sy chty k tek krly hum sb please krty ha nah sb tek ..`,
+`kbi bth k souchna k kia hua ha kia kia ha bhot mess ha aabir bhot mess ap larky ho na apko kbi feel ni hoga  mera pehla rels ta mny apna 100 dya ha aabir i swear ek trha sy mere zindagi khrb hogy ha u will never understand this`,
+`but ab mere b bus hogy ha agr ap ny may tu me b move on kr ry ho mere sy ni hota ye 2 din ki attention wla khel`,
+`insta me new years ki reel dekh k pagl hogy ho koi expectation ni rkhna chty me isly new year sy pehly hi apko bye bolna chty  , i really wished k ap wpas ajao har chez itny mazy sy hojai gy , best hojai gy , pr ap ni ana chty ,, souchna wsy pr shyd late hoorha ab pr shyd me wait kr ry ho 1 January ko k koi ay or boly sb bhol jty or tek krlyty sb pr delusion ki dunia sy bhr aa jana chye shyd ....`,
+`aabir koishs krna sb tek hojai hum dono k liye souchna pls aabir , me is saal bhot kuch brdsht kr chuki ho tu b dekh khud ko khi na khi tu b chta ha k kash sb tek hota admit kr is bt ho koi buri bt ni is me try kr mere jan , me agla saal is asry me ni guzrna chty k aj ayga aabir aj ayga 31 dec ko na hua tek tu sb khtm hojai ga forever mt kr asa kuch sb tek krlyty ha ek bar maf krdyty ha ek dosry ko please aabir i will be waiting for u jan`,
+` uff okie soo i love you i miss you , ummmmmmmahhhh my honey bunny . khush rho humesha
+i am moving on
+isy Zada mere me b ni ha himt mujhe b bura lgta ha souch k faisla krna take care byeee
+ALLAH HAFIZ`];
+const G=pages.findIndex(p=>p.startsWith('heloooo'));
+const $=id=>document.getElementById(id);
+let i=0,ok=false;
+function only(id){['lock','gate','book'].forEach(s=>$(s).hidden=s!==id)}
+function show(){only('book');$('text').textContent=pages[i];$('num').textContent=(i+1)+' / '+pages.length;$('back').disabled=i===0;$('next').disabled=i===pages.length-1;scrollTo(0,0)}
+$('open').onclick=()=>{if($('pw').value.trim()==='2025')show();else $('err').textContent='Ghalat password, dobara koshish karein.'};
+$('open2').onclick=()=>{if($('pw2').value.trim().toLowerCase()==='love u'){ok=true;i=G;show()}else $('err2').textContent='Ghalat password, dobara koshish karein.'};
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('open').onclick()};
+$('pw2').onkeydown=e=>{if(e.key==='Enter')$('open2').onclick()};
+$('back').onclick=()=>{i--;show()};
+$('next').onclick=()=>{if(i===G-1&&!ok){only('gate');return}i++;show()};
+$('back2').onclick=show;
+</script>
+</body>
+</html>
